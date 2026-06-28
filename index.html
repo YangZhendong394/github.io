@@ -1,13 +1,250 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>Privacy Policy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隐私政策 - 喂！放下那块炸鸡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px 40px;
+            max-width: 680px;
+            width: 100%;
+            position: relative;
+        }
+        /* 语言切换按钮 */
+        .lang-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 8px;
+            font-size: 14px;
+        }
+        .lang-btn {
+            background: none;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 4px 12px;
+            cursor: pointer;
+            color: #666;
+            font-size: 13px;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        .lang-btn:hover {
+            background: #f0f0f0;
+        }
+        .lang-btn.active {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+        }
+        .icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+        }
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+        .meta {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .content {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        .content p {
+            margin-bottom: 16px;
+        }
+        .content p:last-child {
+            margin-bottom: 0;
+        }
+        .contact-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .contact-box .label {
+            color: #888;
+            font-size: 14px;
+        }
+        .contact-box a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+        }
+        .contact-box a:hover {
+            text-decoration: underline;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #ccc;
+            font-size: 12px;
+            text-align: center;
+        }
+        /* 列表样式 */
+        .content ul {
+            padding-left: 22px;
+            margin-bottom: 16px;
+        }
+        .content ul li {
+            margin-bottom: 8px;
+        }
+        .highlight {
+            background: #f0f4ff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #667eea;
+            font-weight: 500;
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+            .lang-switcher {
+                top: 16px;
+                right: 16px;
+            }
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>Privacy Policy</h1>
-    <p>Effective Date: 2026-06-07</p >
-    <p>This app is a fully offline, single-player application. We do NOT collect, store, share, or transmit any personal information, device data, or user activity. No internet connection is required, and no data is sent to any server. All user data generated in the app is stored locally on your device only. Uninstalling the app will delete all local data.</p >
-    <p>Contact: 598129256@qq.com</p >
+    <div class="container" id="app">
+        <!-- 语言切换 -->
+        <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="zh" onclick="switchLang('zh')">中文</button>
+            <button class="lang-btn" data-lang="en" onclick="switchLang('en')">English</button>
+        </div>
+
+        <!-- 图标 -->
+        <div class="icon">🔒</div>
+
+        <!-- 标题 -->
+        <h1 id="page-title">隐私政策</h1>
+        <div class="meta" id="page-meta">生效日期：2026年6月7日</div>
+
+        <!-- 内容 -->
+        <div class="content" id="page-content">
+            <!-- 由 JavaScript 动态生成 -->
+        </div>
+
+        <!-- 联系方式 -->
+        <div class="contact-box">
+            <span class="label" id="contact-label">📧 联系我们：</span>
+            <a href="mailto:598129256@qq.com">598129256@qq.com</a>
+        </div>
+
+        <div class="footer" id="footer-text">© 2026 喂！放下那块炸鸡。保留所有权利。</div>
+    </div>
+
+    <script>
+        // 翻译数据
+        const translations = {
+            zh: {
+                title: "隐私政策",
+                meta: "生效日期：2026年6月7日",
+                content: `
+                    <p>本应用是一款<strong>纯离线、单机</strong>应用。我们<strong>不会</strong>以任何形式收集、存储、共享或传输任何个人信息、设备数据或用户行为数据。</p>
+                    <p>本应用<strong>无需联网</strong>，所有数据仅保存在您的设备本地。卸载应用后，所有本地数据将被清除。</p>
+                    <p>我们<strong>不会</strong>使用任何第三方分析工具、广告SDK或追踪服务。您的数据完全属于您自己。</p>
+                `,
+                contactLabel: "📧 联系我们：",
+                footer: "© 2026 喂！放下那块炸鸡。保留所有权利。"
+            },
+            en: {
+                title: "Privacy Policy",
+                meta: "Effective Date: June 7, 2026",
+                content: `
+                    <p>This app is a <strong>fully offline, single‑player</strong> application. We <strong>do not</strong> collect, store, share, or transmit any personal information, device data, or user activity.</p>
+                    <p>No internet connection is required. All user data is stored <strong>locally on your device only</strong>. Uninstalling the app will delete all local data.</p>
+                    <p>We <strong>do not</strong> use any third‑party analytics, advertising SDKs, or tracking services. Your data belongs entirely to you.</p>
+                `,
+                contactLabel: "📧 Contact us:",
+                footer: "© 2026 Drop That Fried Chicken. All rights reserved."
+            }
+        };
+
+        let currentLang = 'zh';
+
+        function renderContent(lang) {
+            const container = document.getElementById('page-content');
+            const t = translations[lang];
+            container.innerHTML = t.content;
+        }
+
+        function switchLang(lang) {
+            if (lang === currentLang) return;
+            currentLang = lang;
+
+            // 更新按钮状态
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            // 更新文本
+            const t = translations[lang];
+            document.getElementById('page-title').textContent = t.title;
+            document.getElementById('page-meta').textContent = t.meta;
+            document.getElementById('contact-label').textContent = t.contactLabel;
+            document.getElementById('footer-text').textContent = t.footer;
+
+            // 渲染内容
+            renderContent(lang);
+
+            // 更新页面语言
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+            document.title = t.title + ' - ' + (lang === 'zh' ? '喂！放下那块炸鸡' : 'Drop That Fried Chicken');
+        }
+
+        // 默认加载中文
+        document.addEventListener('DOMContentLoaded', function() {
+            renderContent('zh');
+            document.querySelector('.lang-btn[data-lang="zh"]').classList.add('active');
+            document.querySelector('.lang-btn[data-lang="en"]').classList.remove('active');
+        });
+    </script>
 </body>
 </html>
